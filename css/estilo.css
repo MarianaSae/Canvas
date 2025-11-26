@@ -1,0 +1,370 @@
+:root {
+    --bg: #f5f3ff;
+    --bg-panel: #ffffff;
+    --accent: #a78bfa;
+    --accent-hover: #7c5dfa;
+    --danger: #fb7185;
+    --success: #4ade80;
+    --warning: #facc15;
+
+    --text: #3b3b3b;
+    --text-light: #6b6b6b;
+
+    --radius: 12px;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    width: 100vw;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "config"
+        "canvas"
+        "tools";
+    background: var(--bg);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+.menu-opciones {
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+    gap: 14px;
+    box-shadow: var(--shadow);
+}
+
+.menu-opciones button {
+    width: 55px;
+    height: 55px;
+    background: var(--bg-panel);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 22px;
+    color: var(--accent);
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-opciones button:hover {
+    background: var(--accent-hover);
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.canvas {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 3px solid var(--accent);
+}
+
+
+.opciones-elemento {
+    background: var(--bg-panel);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-radius: var(--radius);
+}
+
+.opciones-elemento h3 {
+    color: var(--accent);
+    font-size: 20px;
+    text-align: center;
+}
+
+
+.imagen {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.imagen-seleccionada {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius);
+    background-color: #eee;
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow);
+}
+
+#seleccionar_imagen {
+    display: none;
+}
+
+.imagen label {
+    background: var(--accent);
+    color: white;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.imagen label:hover {
+    background: var(--accent-hover);
+}
+
+
+.grupo-opcion {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.grupo-opcion label {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.grupo-opcion input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border-radius: var(--radius);
+    border: 2px solid var(--accent);
+    cursor: pointer;
+}
+
+.grupo-opcion input[type="range"] {
+    width: 100%;
+}
+
+
+.tipo-dibujo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tipo-dibujo label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.menu-opciones {
+    flex-direction: row !important;
+    justify-content: start;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px !important;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+
+
+/* ==== Nuevo layout: configuraciones arriba, canvas al centro, figuras abajo ==== */
+
+/* Primera sección: barra de figuras abajo */
+section:first-of-type {
+    grid-area: tools;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas al centro */
+main {
+    grid-area: canvas;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+/* Segunda sección: configuraciones arriba */
+section:last-of-type {
+    grid-area: config;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Barra de figuras horizontal abajo */
+.menu-opciones {
+    background: var(--accent);
+    display: flex;
+    flex-direction: row;
+    padding: 10px 18px;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    border-radius: 18px 18px 0 0;
+}
+
+/* Panel de configuraciones arriba, tipo barra ancha */
+.opciones-elemento {
+    background: var(--bg-panel);
+    padding: 12px 18px;
+    box-shadow: var(--shadow);
+    border-radius: 0 0 18px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 22px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.opciones-elemento h3 {
+    flex-basis: 100%;
+    text-align: left;
+    margin-bottom: 4px;
+}
+
+/* Cada grupo de configuración en "bloquecitos" */
+.opciones-elemento .grupo-opcion,
+.opciones-elemento .imagen {
+    min-width: 180px;
+}
+
+/* Canvas centrado con margen para que respire */
+.canvas {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 3px solid var(--accent);
+    max-width: 100%;
+}
+
+
+/* ===== Barra de configuraciones horizontal arriba ===== */
+.opciones-elemento {
+    background: var(--bg-panel);
+    padding: 8px 18px;
+    box-shadow: var(--shadow);
+    border-radius: 0 0 18px 18px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.opciones-elemento h3 {
+    flex: 0 0 auto;
+    margin: 0 10px 0 0;
+    text-align: left;
+}
+
+.opciones-elemento .imagen {
+    flex: 0 0 auto;
+}
+
+.opciones-elemento .grupo-opcion,
+.opciones-elemento .tipo-dibujo {
+    flex: 0 0 auto;
+}
+
+/* Hacer que el canvas tenga un poco más de altura disponible */
+main {
+    padding: 8px 15px;
+}
+
+/* Ajuste general de la barra inferior para que no tape el canvas */
+section:first-of-type {
+    padding: 6px 0 10px 0;
+}
+
+
+/* ===== Versión compacta ===== */
+
+/* Barra de configuraciones más baja */
+.opciones-elemento {
+    padding: 6px 12px;
+    gap: 10px;
+}
+
+/* Texto de Configuraciones un poco más pequeño */
+.opciones-elemento h3 {
+    font-size: 18px;
+}
+
+/* Grupos más compactos */
+.opciones-elemento .grupo-opcion,
+.opciones-elemento .tipo-dibujo,
+.opciones-elemento .imagen {
+    min-width: 140px;
+}
+
+/* Canvas un poco más chico visualmente */
+.canvas {
+    max-height: 450px;
+}
+
+/* Menos margen interno en el área central */
+main {
+    padding: 8px;
+}
+
+/* Un poco menos “alto” el área de la barra inferior */
+section:first-of-type {
+    padding: 4px 0 6px 0;
+}
+
+
+/* ===== SUPER COMPACT MODE ===== */
+
+.opciones-elemento {
+    padding: 4px 8px;
+    gap: 6px;
+}
+
+.opciones-elemento h3 {
+    font-size: 16px;
+    margin-right: 6px;
+}
+
+.opciones-elemento .imagen {
+    transform: scale(0.7);
+}
+
+.opciones-elemento .grupo-opcion label,
+.opciones-elemento .grupo-opcion span {
+    font-size: 13px;
+}
+
+.opciones-elemento input[type="color"] {
+    height: 28px;
+}
+
+.opciones-elemento input[type="range"] {
+    transform: scale(0.9);
+}
+
+.tipo-dibujo label {
+    font-size: 13px;
+}
